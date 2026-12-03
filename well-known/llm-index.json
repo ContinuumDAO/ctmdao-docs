@@ -446,7 +446,7 @@
       "title": "For AI agents — plugins",
       "url": "https://docs.continuumdao.org/ContinuumDAO/MPAWallet/AIHarness/Plugins#for-ai-agents-plugins",
       "markdown": "https://docs.continuumdao.org/ContinuumDAO/MPAWallet/AIHarness/Plugins.md#for-ai-agents-plugins",
-      "excerpt": "search continuum docs ( MPA plugins / install plugin / publish plugin / plugin coding / create a plugin / adapt plugin ) then get continuum doc path ContinuumDA"
+      "excerpt": "search continuum docs ( MPA plugins / install plugin / publish plugin / plugin coding / create a plugin / adapt plugin / option figure / quantlib ) then get con"
     },
     {
       "page": "Telegram Mini App",
@@ -528,7 +528,7 @@
   ],
   "llmld:searchIndex": "https://docs.continuumdao.org/search-index.json",
   "llmld:markdownSuffix": ".md",
-  "generatedAt": "2026-11-30T01:35:17.553Z",
+  "generatedAt": "2026-12-03T15:54:26.111Z",
   "pageCount": 69,
   "llmld:sections": [
     {
