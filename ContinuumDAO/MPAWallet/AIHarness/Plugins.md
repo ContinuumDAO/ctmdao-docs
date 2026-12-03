@@ -103,11 +103,36 @@ The instructions say which of these to use, and how to combine the numbers.
 
 One plugin can chain these: load candles, run an indicator, keep the primary idea, use the venue you named, and build the transaction. Opening the sign request is a later step.
 
+#### Figures
+
+A plugin can return a figure instead of drawing it. The document kind is `continuum/figure/v1`. The node app and the Telegram Mini App draw it. The plugin does not return SVG or HTML, and it does not import Vega or Plotly.
+
+A 2D figure is Vega-Lite: line, bar, point, area, rect, or rule, with the rows inline. A 3D figure is a Plotly surface or scatter. The host locks the camera. Buttons and inputs are a list on the document. A click calls the same tool again with the button id and the current input values. Typing does not.
+
+`@continuumdao/quantlib` builds those documents from `user_folder/data/databases/options.sqlite`. The read is query-only. The plugin carries that package in its own folder. The node image does not supply it. Candle charts stay on the chart tools above.
+
 #### Instructions and other skills
 
 Write the order of steps, the inputs, and what to do with the result. The `/` command loads those instructions.
 
 The same instructions can load other skills already on the node. A chart skill or a trade-idea skill stays the source of those rules. The plugin says when to load it.
+
+#### Slash arguments
+
+The grey text after `/name` is `argument-hint` in `prompts/<name>.md`. The chat reads that field.
+
+Write every slot as `<required>` or `[optional]`. Required slots are taken from the left and then drop off. An optional slot stays until its own word is typed, so the rest of the hint remains on the line. `[dry-run|backtest|live]` is one choice. `[fullBook]` is a word with no value. `[halfSpread <points>]` stays until that word and the following value are both typed. Keep every token inside those brackets. A bare word makes the whole hint vanish after the first argument.
+
+The hint is the grey text. Put `$1`, `${@:2}`, or `$ARGUMENTS` in the body so the typed words reach the model. Those placeholders are the same as [custom prompts](/ContinuumDAO/MPAWallet/AIHarness/AgentChat.md#custom-prompts).
+
+```markdown
+---
+description: Quote listed Derive options and hedge with the perpetual.
+argument-hint: <underlyings> [dry-run|backtest|live] [fullBook] [halfSpread <points>]
+---
+```
+
+`/options-mm-derive ETH live` then shows `[fullBook] [halfSpread <points>]`.
 
 #### Tools already on the node
 
@@ -156,7 +181,7 @@ The finding names and the checks on the download are in [For AI agents — plugi
 
 ### For AI agents — plugins
 
-`search_continuum_docs` (`MPA plugins` / `install plugin` / `publish plugin` / `plugin coding` / `create a plugin` / `adapt plugin`) then `get_continuum_doc` path `ContinuumDAO/MPAWallet/AIHarness/Plugins` section `for-ai-agents-plugins`. Package layout, entrypoint imports, Telegram and KeyGen sends, tool names, adapting a Claude, Codex, or Pi package, the create-a-plugin plan, the publish procedure, index fields, and the install scan are in this section.
+`search_continuum_docs` (`MPA plugins` / `install plugin` / `publish plugin` / `plugin coding` / `create a plugin` / `adapt plugin` / `option figure` / `quantlib`) then `get_continuum_doc` path `ContinuumDAO/MPAWallet/AIHarness/Plugins` section `for-ai-agents-plugins`. Package layout, entrypoint imports, figures, Telegram and KeyGen sends, tool names, adapting a Claude, Codex, or Pi package, the create-a-plugin plan, the publish procedure, index fields, and the install scan are in this section.
 
 Load **`mpa-plugin-author`** first. These tools are added with that skill. Load **`mpa-plugin-review`** before install, update, or enable, and show its recommendation (each risk, and the **accept** or **reject** rule) before asking the operator whether to continue. A plugin’s own tools appear after its skill is loaded. `/<name>` or **`agent_load_skill`** does that.
 
@@ -214,10 +239,12 @@ Installed copies live in `user_folder/plugins/<name>`. **Install local** copies 
 |------|------|
 | **`mpa-plugin.json`** | Name, version, description, skills, prompts, optional entrypoint, permissions |
 | **`skills/<name>/SKILL.md`** | Guidance, loaded on demand |
-| **`prompts/<name>.md`** | The `/` command. Same placeholders as [custom prompts](/ContinuumDAO/MPAWallet/AIHarness/AgentChat.md#custom-prompts) |
+| **`prompts/<name>.md`** | The `/` command. `argument-hint` draws the grey arguments. Placeholders match [custom prompts](/ContinuumDAO/MPAWallet/AIHarness/AgentChat.md#custom-prompts) |
 | **`extension/`** | Optional JavaScript. Its tools appear as `plugin_<name>_<tool>` (`plugin_hello_mpa_ping`) |
 
 The name is kebab-case, at most 48 characters. The package must include a skill, a prompt, or an entrypoint.
+
+In the prompt frontmatter, `argument-hint` is the grey argument list. Every token is `<required>` or `[optional]`, and an optional slot stays until its word is typed. [Slash arguments](#slash-arguments).
 
 | Permission | Allows |
 |------------|--------|
@@ -287,6 +314,18 @@ DeFi code imports `@continuumdao/ctm-mpc-defi` through `importDefi`, and only fo
 ##### Market data
 
 Market data imports `@continuumdao/ctm-market-data` through `importMarket`, and only for a subpath named in `marketModules` (`ta`, `ohlcv`, `trade-ideas`).
+
+##### Figures
+
+A tool result that contains `continuum/figure/v1` is a figure. The host checks it, stores it, and shows the model a short summary. The node app and the Telegram Mini App draw the document. Do not return SVG or HTML. Do not import `vega`, `vega-lite`, or `plotly`.
+
+`renderer` is `vega-lite` or `plotly`. Vega-Lite marks are `line`, `bar`, `point`, `area`, `rect`, and `rule`. `data.values` is the only data. Encodings are `x`, `y`, and `color`, each with `field`, `type`, and `title`. Plotly traces are `surface` or `scatter3d`, at most four. The host sets an orthographic isometric camera. `url`, `expr`, `params`, `signals`, `transform`, `hovertemplate`, and `layout` are rejected.
+
+`controls` are buttons and inputs. A button is `{ type, id, label, disabled }`. An input is `{ type, id, label, kind, value }` with `kind` `text` or `number`. An id matches `^[a-z][A-Za-z0-9_]{0,31}$`. The first call has no `action`. A click calls the same tool with `{ button, inputs }`. A disabled button or an unknown input is rejected. Typing does not call the plugin.
+
+##### quantlib
+
+`@continuumdao/quantlib` ships in the plugin directory. The node image does not provide it. `openOptionsDatabase` reads `user_folder/data/databases/options.sqlite` with `query_only`. `optionsFigure` returns the figure for `payoff`, `smile`, `smile3d`, `surface`, `surfaceFit`, `term`, `risk`, `oiStrike`, or `oiExpiry`. `fitMarket` returns `grids` for the fitted surface. These charts do not read `ohlcv.sqlite` and do not write `options.sqlite`.
 
 ##### Tools the agent already has
 
