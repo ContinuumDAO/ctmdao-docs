@@ -22,6 +22,7 @@ Results can include structured commentary, **PRIMARY trade ideas** for clear set
 | **Ichimoku cloud** | Tenkan / Kijun and cloud position (classic 9/26/52 settings). |
 | **Z-score mean reversion** | Fade stretched moves when \|Z\| is large; target toward the mean with an ATR-style stop. |
 | **Moving averages** | Fast / slow MA crossover and proximity / retest (e.g. SMA 50/200 defaults). |
+| **MACD crossover** | MACD crosses above the signal while below zero after a pullback (long), or the mirror above zero (short). |
 | **Candlestick patterns** | Short 1–3 bar patterns (doji, hammer, engulfing, and similar) with buy / sell / hold lean. |
 | **Classic chart patterns** | Multi-bar geometry (head & shoulders, doubles, triangles, cup & handle, and similar) with classification and draw options. |
 
@@ -71,6 +72,7 @@ Bollinger fade gates use their own pair: `bollingerEntryProximityMode` / `bollin
 | **Ichimoku cloud** | `ichimokuConversionPeriod` / `ichimokuBasePeriod` / `ichimokuSpanPeriod` / `ichimokuDisplacement` (**9/26/52/26**), `ichimokuTargetAtrMultiple` (**3**) |
 | **Z-score mean reversion** | `zScorePeriod` (**20**), `zScoreEntry` (**2**), `zScoreExit` (**0.5**), `zScoreStopAtrMultiple` (**2**), `zScoreAtrFilter` (`none` \| `contracting`) |
 | **Moving averages** | `maFastPeriod` (**50**), `maSlowPeriod` (**200**), `maType` (`sma`), `maFreshCrossoverMaxBars` (**5**), universal proximity |
+| **MACD crossover** | `macdCrossover.fastPeriod` / `slowPeriod` / `signalPeriod` (**12/26/9**), `pullbackBars` (**2**), `crossLookback` (**0**, cross on the last bar) |
 | **Candlestick patterns** | Universal proximity |
 | **Classic chart patterns** | Universal proximity |
 

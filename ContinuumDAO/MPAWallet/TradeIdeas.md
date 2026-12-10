@@ -75,6 +75,7 @@ Protocol blocks under `protocols:` (`hyperliquid`, `arcus`, `gmx`, `uniswap`, `d
 | **Key level Fibonacci** | Inside-range 0.618 fade only; bracket leg quoting. |
 | **Momentum / candlestick / divergence** | Cron confirmation alongside structural primaries; divergence uses setup code **`div`**. |
 | **Bollinger / Donchian / Supertrend / Ichimoku / Z-score / MAs** | Primary vs nested alternate setups (`bb-fade`, `dc-ret`/`dc-brk`, `st-flip`/`st-ret`, `ichi-tk`/`ichi-cloud`, `zs-fade`, `ma-cross`/`ma-ret`). |
+| **MACD crossover** | Pullback cross below or above zero. Setup code **`macd-xo`**. |
 | **Classic chart patterns** | Bounce vs retest from pattern geometry; Purpose uses compact `ctm1` pipe meta. |
 
 Purpose text for multisign uses a compact `ctm1` prefix (protocol, side, setup code, effective entry/stop prices) so cron and peer nodes can scan side, setup code, and pattern-failure levels.
