@@ -62,6 +62,16 @@ The checkbox on that dialog is the optional security check. It stays off, with t
 
 ---
 
+### THORChain swap
+
+On a **mainnet** Compose Bitcoin row, the **THORChain** icon beside **Transfer** opens a swap from that address. Destinations are **ETH.ETH**, **BSC.BNB**, **AVAX.AVAX**, **BASE.ETH**, and **BTC.BTC**. An EVM destination fills this KeyGen’s Ethereum address. Choosing **BTC.BTC** leaves the recipient blank so you can enter the other Bitcoin address. You can edit either address before you create the sign request.
+
+The payment spends one coin. The first output pays the Asgard vault, change returns to the sender, and the THORChain memo is the last output. **MAX** leaves the Bitcoin fee and stays at or above the THORChain minimum. The slippage limit defaults to **1%**. The dialog shows the latest quote slippage, expected out, and fees.
+
+When this node has Bitcoin Core installed or running, or a saved Bitcoin Core address, the swap turns on the same [security check](#optional-bitcoin-security-check) as a checked Bitcoin transfer. The swap is refused until a node in the KeyGen has Bitcoin Core online and caught up. Broadcast stops if the vault address changed or trading is halted. Full protocol notes: [DeFi protocol support](/ContinuumDAO/MPAWallet/DeFiProtocolSupport.md).
+
+---
+
 ### Optional Bitcoin security check
 
 The check is optional and applies to one BTC payment at a time. Turn it on in the **Send Bitcoin** dialog, or tell the [AI agent](#ai-flow) to add it when you ask for a send. You can also save a default so the agent asks with the check already on.
@@ -142,7 +152,9 @@ You can also ask: *“What is my Bitcoin SegWit address for KeyGen X?”* or *�
 
 - [KeyGens](/ContinuumDAO/MPCSigner/KeyGens.md) — create secp256k1 or bitcoin-taproot keys
 - [Chain management](/ContinuumDAO/MPAWallet/ChainManagement.md#bitcoin-segwit-and-taproot) — Bitcoin network selection
+- [THORChain swap](#thorchain-swap) — swap mainnet BTC to a supported EVM asset or another Bitcoin address
 - [Optional Bitcoin security check](#optional-bitcoin-security-check) — pruned Bitcoin Core, or another RPC, and what the check verifies
+- [DeFi protocol support](/ContinuumDAO/MPAWallet/DeFiProtocolSupport.md) — THORChain and the other protocol packs
 - [Contact management](/ContinuumDAO/MPAWallet/ContactManagement.md) — named recipients for sends
 - [Compose transaction flow](/ContinuumDAO/MPAWallet/ComposeTransactionFlow.md)
 - [MPC Accept/Reject loop](/ContinuumDAO/MPAWallet/MPCAcceptRejectLoop.md)

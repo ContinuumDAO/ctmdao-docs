@@ -25,6 +25,7 @@ Protocol buttons are **asset-specific**: the wallet only shows integrations that
 - **Chainlink CCIP** — on a reviewed CCIP token, and on the gas-asset row. A gas send wraps native gas; the destination receives the wrapped token
 - **Stargate** — on a Stargate pool, native pool, or Hydra OFT, and on the gas row for a native pool. The wallet attaches the messaging quote plus 50%
 - **deBridge** — on a deBridge token, and on the gas row when native gas is listed. The destination receives the same symbol. The flat native fee is paid exactly
+- **THORChain** — on native gas, and on a listed pool token, on Ethereum, BNB Smart Chain, Avalanche, and Base. A Bitcoin swap opens from the mainnet [Compose Bitcoin row](/ContinuumDAO/MPAWallet/Bitcoin.md#thorchain-swap)
 - **Derive** — only on **fundable** rows: **ETH / USDC / WETH / WBTC** on Ethereum; **USDC / WETH / WBTC** on Optimism and Arbitrum; **USDC / WETH** on Base; **HYPE / WHYPE** on HyperEVM. The dialog trades crypto and RWA options and perps. The logo is **not** shown on other rows or on Derive L2 (**957**).
 - **Rysk** — on Ethereum and HyperEVM (**999**): native **ETH** / **HYPE**, **WETH** / **WHYPE**, **USDT** / **USDT0**, and a listed collateral asset such as **wstETH**, **weETH**, or **rETH**. The dialog sells covered calls and cash-secured puts and moves maker margin. Opening from **WETH** or **WHYPE** can unwrap back to native gas. The logo is **not** shown on **USDC** or **stETH**.
 - On **Base**, rows may also expose **Aerodrome** (spot swaps, LP, gauges, Coinbase B20 stocks) and **Trueo** (native ETH, USDC, TYD, TRUE, and YES/NO rows)
@@ -117,6 +118,7 @@ Configure [chains](/ContinuumDAO/MPAWallet/ChainManagement.md) before adding tok
 - [Contact management](/ContinuumDAO/MPAWallet/ContactManagement.md) — named recipients for Compose transfers
 - [Chain management](/ContinuumDAO/MPAWallet/ChainManagement.md) — configure networks before assets
 - [DeFi protocol support](/ContinuumDAO/MPAWallet/DeFiProtocolSupport.md) — protocol capabilities and API keys
+- [Bitcoin](/ContinuumDAO/MPAWallet/Bitcoin.md#thorchain-swap) — THORChain swap from a mainnet Compose Bitcoin row
 - [Compose transaction flow](/ContinuumDAO/MPAWallet/ComposeTransactionFlow.md) — Transfer from an asset row
 - [MPC Accept/Reject loop](/ContinuumDAO/MPAWallet/MPCAcceptRejectLoop.md)
 - [Configure the AI harness](/ContinuumDAO/MPAWallet/AIHarness/Configure.md)
