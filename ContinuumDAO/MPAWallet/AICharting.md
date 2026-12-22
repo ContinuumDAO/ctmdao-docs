@@ -29,6 +29,7 @@ New nodes seed **`coinmarketcap-public`** and **`coinbase-public`** in the catal
 | **Arcus spot (stock tokens)** | Spot | Same `arcus` pack (spot OHLCV tools) | Spot RFQ markets on Arcus. |
 | **GMX** | Perp / index-style | DeFi protocol pack (`gmx`) | Live mark price when enabled. Volume may be absent on rows. |
 | **Derive** | Options / perps / index | DeFi protocol pack (`derive`) | Option or perp candles by `instrumentName` (`marketKind` `option` or `perp`), or index candles by currency. No API key. |
+| **Paradex** | Options / perps | DeFi protocol pack (`paradex`) | Perp candles by market (`BTC-USD-PERP`, or `BTC`). Live `paradex.ticker` when chart live-binding is enabled. No API key. |
 | **Uniswap v4** | DEX pool spot | DeFi protocol pack (`uniswap-v4`) | Pool OHLCV via pool list / presets. Optional **`THE_GRAPH_API_KEY`**; some Robinhood-chain paths need **`BITQUERY_API_KEY`**. |
 
 #### Built-in catalog servers
@@ -86,7 +87,7 @@ When the OHLCV source supports it, the interactive chart can refresh the last pr
 | **Coinbase (public)** | Full candles JSON → **`coinbase.productTicker`** |
 | **Financial Modeling Prep** | Full chart JSON → **`fmp.quote`** |
 | **Alpaca** | Full bars JSON → **`alpaca.latestTrade`** |
-| **Hyperliquid**, **Arcus**, **GMX**, **Derive**, other DeFi | Full fetch JSON; node may bind perp / venue live |
+| **Hyperliquid**, **Arcus**, **GMX**, **Derive**, **Paradex**, other DeFi | Full fetch JSON; node may bind perp / venue live |
 | **Equibles**, **Alpha Vantage** | Static series — snapshots via provider tools, no chart poller |
 | **CoinMarketCap (public)** DEX klines | Often static; Pro CEX historical may lag — offer another source if stale |
 
@@ -164,7 +165,7 @@ Pass a non-empty **`overlays`** array — this **replaces** EMA(50) and RSI(14) 
 
 Requires **≥200 bars** for the slow MA. Pair with **`chart-periods`** so default lookbacks are long enough (for example 1h with at least 30 days).
 
-**Default spot source for “chart ETH”** — note in **`chart-defaults`** or **`chart-ohlcv-sources`** that undifferentiated spot requests should use **`coingecko`** when loaded, or ask you to pick a provider. Perp / venue-specific requests still use the named DeFi pack (Hyperliquid, GMX, Arcus, Derive, and so on).
+**Default spot source for “chart ETH”** — note in **`chart-defaults`** or **`chart-ohlcv-sources`** that undifferentiated spot requests should use **`coingecko`** when loaded, or ask you to pick a provider. Perp / venue-specific requests still use the named DeFi pack (Hyperliquid, GMX, Arcus, Derive, Paradex, and so on).
 
 #### Analysis overlays vs default chart
 

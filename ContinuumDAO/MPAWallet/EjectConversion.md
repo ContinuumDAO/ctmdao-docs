@@ -21,6 +21,7 @@ Supported KeyGen types for eject (in the node app **Keys** page):
 - **secp256k1** (Ethereum / EVM, and related Bitcoin P2WPKH material) — import the **Ethereum private key** (64-hex scalar) into MetaMask or similar
 - **ed25519** — chain-specific import formats (for example Solana, NEAR) from **Fetch Private Keys**
 - **bitcoin-taproot** — Taproot / WIF material from **Fetch Private Keys**
+- **stark** — Stark private key material from **Fetch Private Keys**
 
 Only **multi-agree** KeyGens can be ejected. **tx-check** KeyGens and keys already marked **Ejected** are not eligible.
 
@@ -35,6 +36,8 @@ Do this from **Keys** on a node that is in the KeyGen’s Group. Peers need to b
 5. On a node that completed export, use **Fetch Private Keys** (management-signed). Copy the relevant secret **once**, store it offline, and clear it from screen history when you are done.
 
 For **Ethereum / MetaMask**: use the exported **Ethereum private key** (64 hex, typically without a `0x` prefix — MetaMask’s import dialog accepts the usual private-key import form). Confirm the imported account’s address matches the KeyGen’s Ethereum address before you move funds elsewhere.
+
+For **stark**: **Fetch Private Keys** returns the Stark private key. That key controls the Paradex account derived from the stark public key. It is not an Ethereum address.
 
 ### After eject
 

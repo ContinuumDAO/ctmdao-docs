@@ -115,7 +115,7 @@ For gas behaviour when the agent creates sign requests, it should call **`get_mu
 - [Bitcoin](/ContinuumDAO/MPAWallet/Bitcoin.md) — SegWit and Taproot custody
 - [MPC Accept/Reject loop](/ContinuumDAO/MPAWallet/MPCAcceptRejectLoop.md) — **Use Custom Gas** on create and fee override on **Execute**
 - [Compose transaction flow](/ContinuumDAO/MPAWallet/ComposeTransactionFlow.md) — chain must exist before compose / Foundry import
-- [KeyGens](/ContinuumDAO/MPCSigner/KeyGens.md) — secp256k1, ed25519, bitcoin-taproot
+- [KeyGens](/ContinuumDAO/MPCSigner/KeyGens.md) — secp256k1, ed25519, bitcoin-taproot, stark
 - [Configure the AI harness](/ContinuumDAO/MPAWallet/AIHarness/Configure.md)
 - [Overview](/ContinuumDAO/MPAWallet/Overview.md)
 - Operator detail: [API Implementation — chain config](https://github.com/ContinuumDAO/mpc-config/blob/main/docs/references/API_IMPLEMENTATION.md#local-evm-chain-config)

@@ -13,5 +13,5 @@ Some Definitions
 
 **Message Verification Type, msgCheck:** Includes multi-agree and tx-check, where the former requires other nodes to manually agree to a signature; the latter means other nodes automatically agree once transaction conditions are met.
 
-**KeyType:** Refers to the supported signature algorithm types. Continuum currently implements **secp256k1** (ECDSA via **CGGMP24**) and **ed25519** (EdDSA via **FROST**), following the Lockness implementations under LF Decentralized Trust (Linux Foundation).
+**KeyType:** Refers to the supported signature algorithm types. Continuum currently implements **secp256k1** (ECDSA via **CGGMP24**), **stark** (Stark-curve ECDSA via **CGGMP24**, for Paradex), **ed25519** (EdDSA via **FROST**), and **bitcoin-taproot** (Schnorr via **FROST**), following the Lockness implementations under LF Decentralized Trust (Linux Foundation).
 

@@ -1,10 +1,10 @@
 ## Core Steps
 
-The core steps of MPC algorithms include distributed key generation, distributed signing, distributed key updating, and signature verification. Assuming there are n (n≥2) participants, they agree to run a threshold signature protocol and set a threshold t, where t must be less than or equal to n. Continuum uses **CGGMP24** for ECDSA (secp256k1) and **FROST** for EdDSA (Ed25519), as maintained by the Lockness project under LF Decentralized Trust (Linux Foundation).
+The core steps of MPC algorithms include distributed key generation, distributed signing, distributed key updating, and signature verification. Assuming there are n (n≥2) participants, they agree to run a threshold signature protocol and set a threshold t, where t must be less than or equal to n. Continuum uses **CGGMP24** for ECDSA (secp256k1 and stark) and **FROST** for EdDSA (Ed25519), as maintained by the Lockness project under LF Decentralized Trust (Linux Foundation).
 
 #### Distributed Key Generation
 
-n participants collaboratively run a distributed key generation protocol (**CGGMP24** for secp256k1 / ECDSA, **FROST** for Ed25519 / EdDSA), which, after several rounds of data interaction, results in a distributed public-private key pair. The public key is publicly visible, while the private key appears in a distributed form, with each participant holding a fragment.
+n participants collaboratively run a distributed key generation protocol (**CGGMP24** for secp256k1 / ECDSA and stark, **FROST** for Ed25519 / EdDSA), which, after several rounds of data interaction, results in a distributed public-private key pair. The public key is publicly visible, while the private key appears in a distributed form, with each participant holding a fragment.
 
 #### Distributed Signing
 

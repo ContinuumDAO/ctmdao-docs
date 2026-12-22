@@ -47,11 +47,12 @@ So long as **threshold** nodes have agreed to a Sign Request, that signature may
 
 #### (4) Key type
 
-This is the cryptographic key type for which a signature is being sought. We currently support three key types:
+This is the cryptographic key type for which a signature is being sought. We currently support four key types:
 
 - **secp256k1** — ECDSA, threshold signing via **CGGMP24**; used by Ethereum, EVMs, and **Bitcoin SegWit (P2WPKH)** (**bc1q…**). One multi-agree secp256k1 KeyGen can custody EVM assets and SegWit BTC together.
 - **ed25519** — EdDSA, threshold signing via **FROST**; used by many non-EVM chains (e.g. Solana, NEAR, TON, SUI, APTOS, Algorand, Stellar).
 - **bitcoin-taproot** — Schnorr (BIP-340 key-path), threshold signing via **FROST** (via **givre**); used for **Bitcoin Taproot (P2TR)** (**bc1p…**). This is a **separate** KeyGen from secp256k1 and from ed25519 — create a dedicated **multi-agree** KeyGen when you want Taproot custody. See [Bitcoin](/ContinuumDAO/MPAWallet/Bitcoin.md).
+- **stark** — Stark-curve ECDSA, threshold signing via **CGGMP24**; used by **Paradex**. This is a **separate** KeyGen from secp256k1. The node must list `stark` in `AllowedKeyTypeList`. See [DeFi protocol support](/ContinuumDAO/MPAWallet/DeFiProtocolSupport.md).
 
 **CGGMP24** and **FROST** are maintained by the Lockness project under LF Decentralized Trust (Linux Foundation).
 
@@ -64,6 +65,7 @@ Each KeyGen will have different public addresses derived from its *public key* d
 - **secp256k1** — a single Ethereum address, plus SegWit **bc1q…** addresses derived automatically for Bitcoin mainnet, testnet, and signet.
 - **ed25519** — separate unique public addresses per blockchain (e.g. Solana, NEAR).
 - **bitcoin-taproot** — Taproot **bc1p…** addresses for Bitcoin mainnet, testnet, and signet.
+- **stark** — a Paradex account address derived from the stark public key.
 
 SegWit and Taproot are **different addresses** — funds sent to one are not spendable with the other KeyGen type.
 
@@ -82,6 +84,7 @@ Open **Agent chat** from the **cat icon** (bottom-right). Example prompts:
 - *"Create a multi-agree secp256k1 KeyGen with threshold 2 for my group."* (typical **2/2** MPA wallet)
 - *"Create a KeyGen for group [Group ID] — multi-agree, threshold 2, key type secp256k1."*
 - *"Create a bitcoin-taproot multi-agree KeyGen with threshold 2 for my group."* (Taproot custody — separate from SegWit/secp256k1)
+- *"Create a stark multi-agree KeyGen with threshold 2 for my group."* (Paradex — separate from secp256k1; `stark` must be in `AllowedKeyTypeList`)
 
 Use **tx-check** and higher thresholds only when you intend [cross-chain Continuum](/ContinuumDAO/MPCSigner/JoinNetwork.md) signing — say so in the prompt (for example *"tx-check KeyGen, threshold 3, secp256k1, for group …"*).
 
@@ -130,3 +133,4 @@ If the Group later wants to leave MPC for this key and hold a normal private key
 - [Joining the Continuum](/ContinuumDAO/MPCSigner/JoinNetwork.md) — tx-check KeyGens for C3Caller
 - [Agent provision and configure](/ContinuumDAO/MPAWallet/AgentProvision.md)
 - [Bitcoin](/ContinuumDAO/MPAWallet/Bitcoin.md) — SegWit (secp256k1) vs Taproot (bitcoin-taproot)
+- [DeFi protocol support](/ContinuumDAO/MPAWallet/DeFiProtocolSupport.md) — Paradex uses a **stark** KeyGen

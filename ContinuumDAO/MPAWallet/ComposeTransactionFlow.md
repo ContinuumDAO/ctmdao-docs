@@ -6,6 +6,7 @@ This page describes how an **originator** builds a multi-sign request (single tr
 |----------------------------------------|-------------|
 | **[Manual compose](#manual-compose)** | Hand-built transfers, custom contract calls, multi-step batches you edit step by step in the node app |
 | **[EIP-712 typed-data signatures](#eip-712-typed-data-signatures)** | Off-chain typed-data digests — Hyperliquid `/exchange`, Permit2 permits, custom structured messages; one or more signatures per batch |
+| **[SNIP-12 typed-data signatures](#snip-12-typed-data-signatures)** | Paradex onboarding, auth, and orders — stark KeyGen SNIP-12 digests |
 | **[Foundry script](#foundry-script)** | Solidity scripts that emit an ordered batch (deploy + admin calls, logic, JSON-driven bulk actions) |
 | **[DeFi protocol](/ContinuumDAO/MPAWallet/DeFiProtocolSupport.md) interaction** | Swaps, lending, perps, bridges — node app protocol UI or AI agent MCP |
 | **[Trade ideas](/ContinuumDAO/MPAWallet/TradeIdeas.md) / AI agent** | Agent chat or cron turns analysis into a sign request for your preferred KeyGen |
@@ -300,6 +301,12 @@ Outcomes are recorded on **History** like any other multi-sign request.
 The AI agent can call **`create_compose_eip712_multi_sign_request`** (continuum MCP, `mpc_compose` group) with typed-data legs built by `@continuumdao/ctm-mpc-defi` (`buildEip712Multisign` and protocol adapters). Prefer that over hand-rolling digests when a protocol adapter exists. See [MCP servers — built-in continuum](/ContinuumDAO/MPAWallet/AIHarness/McpServers.md#built-in-continuum-mcp-wallet--node).
 
 For workflows that combine EIP-712 legs with standard transaction compose steps, **`create_joined_multi_sign_request`** can merge compatible batches on the same KeyGen and chain when your node build supports it.
+
+---
+
+### SNIP-12 typed-data signatures
+
+**Paradex** onboarding, auth, and orders use **SNIP-12**, not EIP-712. The **stark** KeyGen signs a 32-byte digest. The multi-sign request uses `signRequestKind: stark_snip12`. Execute delivers **`paradex_onboarding`** or **`paradex_exchange`**. Deposit is an Ethereum StarkGate transaction from the secp256k1 KeyGen. See [DeFi protocol support](/ContinuumDAO/MPAWallet/DeFiProtocolSupport.md).
 
 ---
 

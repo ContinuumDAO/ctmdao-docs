@@ -14,13 +14,13 @@ The same node software supports two related purposes. You can use the first alon
 
 #### 1. Secure, decentralized asset custody (MPA wallet)
 
-Use MPC for **fully decentralized self-custody** of **Bitcoin** (SegWit and Taproot), **Ethereum and other EVM-compatible assets**, and — as support rolls out — **Ed25519 chains** (e.g. Solana, NEAR). Assets are held **without a single Private Key**, with:
+Use MPC for **fully decentralized self-custody** of **Bitcoin** (SegWit and Taproot), **Ethereum and other EVM-compatible assets**, **Paradex** (a **stark** KeyGen), and — as support rolls out — **Ed25519 chains** (e.g. Solana, NEAR). Assets are held **without a single Private Key**, with:
 
 - **Loss safeguard** — extra nodes (and a suitable threshold) so one lost party, offline machine, or death does not strand the wallet forever; relatives or friends can hold shares as co-custodians.
 - **No hardware-wallet vendor dependency** — no recovery tied to email addresses, home addresses, or a single manufacturer’s cloud.
 - **Human-in-the-loop circuit breaker against unauthorized AI spends** — typically a simple **2/2** setup: one node runs (or is driven by) an AI agent; another node you control must **Accept** on the **Join** tab before a signature can complete. See [MPC Accept/Reject loop](/ContinuumDAO/MPAWallet/MPCAcceptRejectLoop.md).
 - **No signature substitution on Accept** — co-signers approve the **same** request the originator published (every transaction step, recipient, amount, and Purpose). MPC signing only proceeds for that bound payload — not for swapped or hidden calldata. Many **software wallets** and even **hardware wallets** remain vulnerable when the approve screen and the signed data can differ.
-- **Direct web3 protocol access** — the node app and optional AI agent connect **directly** to major DeFi protocols (Uniswap, Aave, Curve, Aerodrome, Compound, GMX, Hyperliquid, Derive, Lido, and others) for **secure Private-Key-less trading** — swaps, lending, staking, perps, options, and bridges — always through your MPC KeyGen and the same [Accept/Reject loop](/ContinuumDAO/MPAWallet/MPCAcceptRejectLoop.md). Full list: [DeFi protocol support](/ContinuumDAO/MPAWallet/DeFiProtocolSupport.md).
+- **Direct web3 protocol access** — the node app and optional AI agent connect **directly** to major DeFi protocols (Uniswap, Aave, Curve, Aerodrome, Compound, GMX, Hyperliquid, Derive, Paradex, Lido, and others) for **secure Private-Key-less trading** — swaps, lending, staking, perps, options, and bridges — always through your MPC KeyGen and the same [Accept/Reject loop](/ContinuumDAO/MPAWallet/MPCAcceptRejectLoop.md). Full list: [DeFi protocol support](/ContinuumDAO/MPAWallet/DeFiProtocolSupport.md).
 
 You can also run larger personal or committee Groups (DAO treasury, investment club, family) with higher thresholds. The **simplest** useful configuration for someone who wants to control their own AI agent is **2/2**.
 
@@ -44,7 +44,7 @@ The MPA wallet is **AI-first by design**: the built-in [AI agent harness](/Conti
 
 Most users will want both — agent-assisted flows plus the frontend as human circuit breaker and manual override. Configuring the harness is **optional** — see [Configure the AI harness](/ContinuumDAO/MPAWallet/AIHarness/Configure.md).
 
-Direct **web3 / DeFi protocol** integrations built into the node (no separate browser wallet or key export): [DeFi protocol support](/ContinuumDAO/MPAWallet/DeFiProtocolSupport.md) — Uniswap, Aave, Curve, Aerodrome, Compound, GMX, Hyperliquid, Derive, and other major protocols for **Private-Key-less trading** from the node app or AI agent MCP. Interactive candlesticks, analysis, and trade ideas: [AI charting](/ContinuumDAO/MPAWallet/AICharting.md), [Technical analysis](/ContinuumDAO/MPAWallet/TechnicalAnalysis.md), and [Trade ideas](/ContinuumDAO/MPAWallet/TradeIdeas.md).
+Direct **web3 / DeFi protocol** integrations built into the node (no separate browser wallet or key export): [DeFi protocol support](/ContinuumDAO/MPAWallet/DeFiProtocolSupport.md) — Uniswap, Aave, Curve, Aerodrome, Compound, GMX, Hyperliquid, Derive, Paradex, and other major protocols for **Private-Key-less trading** from the node app or AI agent MCP. Interactive candlesticks, analysis, and trade ideas: [AI charting](/ContinuumDAO/MPAWallet/AICharting.md), [Technical analysis](/ContinuumDAO/MPAWallet/TechnicalAnalysis.md), and [Trade ideas](/ContinuumDAO/MPAWallet/TradeIdeas.md).
 
 A Group can also **eject** a multi-agree KeyGen — threshold agreement reconstructs a normal private key for import into MetaMask or another browser wallet: [Eject to Private Key](/ContinuumDAO/MPAWallet/EjectConversion.md).
 
