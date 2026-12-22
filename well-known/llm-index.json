@@ -528,7 +528,7 @@
   ],
   "llmld:searchIndex": "https://docs.continuumdao.org/search-index.json",
   "llmld:markdownSuffix": ".md",
-  "generatedAt": "2026-12-20T16:22:52.882Z",
+  "generatedAt": "2026-12-22T13:24:58.093Z",
   "pageCount": 69,
   "llmld:sections": [
     {
@@ -836,7 +836,7 @@
           "name": "Main Features",
           "url": "https://docs.continuumdao.org/ContinuumDAO/MPC/MainFeatures",
           "markdown": "https://docs.continuumdao.org/ContinuumDAO/MPC/MainFeatures.md",
-          "excerpt": "The implementation and security of the MPC protocol are ensured by peer reviewed threshold signature schemes — CGGMP24 for ECDSA and FROST for EdDSA — maintained by the Lockness project under LF Decen"
+          "excerpt": "The implementation and security of the MPC protocol are ensured by peer reviewed threshold signature schemes — CGGMP24 for ECDSA (secp256k1 and stark) and FROST for EdDSA and Bitcoin Taproot — maintai"
         },
         {
           "name": "Typical Use Cases",
