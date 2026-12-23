@@ -1,61 +1,40 @@
 ## Attach your node
 
-Open [mpa.continuumdao.org](https://mpa.continuumdao.org). Your browser talks to **your** node — ContinuumDAO does not relay day-to-day control traffic.
+Open the node-hosted app at `http://127.0.0.1:3333`. Your browser talks to **your** node — ContinuumDAO does not relay day-to-day control traffic.
+
+[mpa.continuumdao.org](https://mpa.continuumdao.org) is the ContinuumDAO connection site. It shows local-PC and SSH-tunnel instructions, then hands you off to the node-hosted app. Wallet, Multi-Sign, Node Map, and node management run on the node.
 
 For **management signing** ([Accept/Reject on multi-sign](/ContinuumDAO/MPAWallet/MPCAcceptRejectLoop.md), backups, KeyGen actions), prefer devices **not used for everyday browsing**; the most secure pattern is a **separate dedicated device per node**. See [Management signing and devices](/ContinuumDAO/MPAWallet/Overview.md#management-signing-and-devices).
 
-On the hosted app you choose how to reach your node. In **geo-restricted** jurisdictions only the two **Node hosted app** options are shown (no Browser HTTPS), since ContinuumDAO cannot offer you a service, but instead you must run an app that you have downloaded. The app that ContinuumDAO offers as a service is identical to the app that you can download and run on your node yourself. All three options ensure private encrypted traffic to your node.
-
 | Option                           | When to use                                                         |
 | -------------------------------- | ------------------------------------------------------------------- |
-| **Browser HTTPS**                | Direct TLS to the node (non-restricted regions) |
 | **Node hosted app (local PC)**   | Node runs on the same machine as your browser                       |
 | **Node hosted app (SSH tunnel)** | Remote VPS — SSH from your PC, then attach via the local node app   |
 
----
-
-### Hosted app over an SSH tunnel
-
-If Browser HTTPS is hidden for your region, choose **Node hosted app (local PC)** or **Node hosted app (SSH tunnel)** only. Acknowledge the compliance banner, then follow **Option 2** or **Option 3** below (not Browser HTTPS).
-
-<img src="/_media/attach-option-ssh-tunnel.png" alt="" />
+In **geo-restricted** jurisdictions the connection site still only points you at the node-hosted app. ContinuumDAO does not offer a hosted wallet UI.
 
 ---
 
-### Option 1: Browser HTTPS
-
-Attach over HTTPS to your node’s read port. You need a short-lived read JWT and a browser that trusts the node’s self-signed **`browser.crt`**.
-
-**Recommended order:** attach via a **Node hosted app** option first (Option 2 or 3 below), open **Node → Fetch Self-Signed Web Cert**, download **`browser.crt`**, import it into your browser, then reconnect with **Browser HTTPS** if you want direct TLS from the browser.
-
-Once connected to the node app, continue with [Management signing at attach](#management-signing-at-attach) (Browser HTTPS requires a read JWT before attach — see the Ethereum or Ed25519 steps there).
-
-<img src="/_media/attach-option-browser-https.png" alt="" />
-
----
-
-### Option 2: Node hosted app (local PC)
+### Option 1: Node hosted app (local PC)
 
 Use when the node runs on the **same PC** as your browser.
 
-1. Select **Node hosted app (local PC)**.
-2. Your browser opens the local node app at `http://127.0.0.1:3333` on the **same path** (e.g. `/multi-sign` stays `/multi-sign`).
-3. No public IP field and no SSH command.
-4. On the local app, attach with plain HTTP to `127.0.0.1:8080` (management) as prompted.
-5. Continue with [Management signing at attach](#management-signing-at-attach).
+1. Open [mpa.continuumdao.org](https://mpa.continuumdao.org) and choose **Node hosted app (local PC)**, or open `http://127.0.0.1:3333` directly.
+2. On the local app, attach with plain HTTP to `127.0.0.1:8080` (management) as prompted.
+3. Continue with [Management signing at attach](#management-signing-at-attach).
 
 <img src="/_media/attach-option-node-hosted-local.png" alt="" />
 
 ---
 
-### Option 3: Node hosted app (SSH tunnel)
+### Option 2: Node hosted app (SSH tunnel)
 
-Use when the node runs on a **remote VPS** (or another machine you reach over SSH). This is a good default option to connect to a remote node, e.g. on a VPS. It does not require a Let's Encrypt-style HTTPS cert on the node, or importing a self-signed cert into your browser.
+Use when the node runs on a **remote VPS** (or another machine you reach over SSH). This is the default way to connect to a remote node. It does not require a Let's Encrypt-style HTTPS cert on the node, or importing a self-signed cert into your browser.
 
-1. Select **Node hosted app (SSH tunnel)**.
+1. Open [mpa.continuumdao.org](https://mpa.continuumdao.org) and choose **Node hosted app (SSH tunnel)**.
 2. Enter your node’s **public IPv4 or hostname**.
-3. Copy the **three-port SSH tunnel** command and run it in a terminal on **this** PC.
-4. Click **Submit** — the browser opens `http://127.0.0.1:3333` on the same path.
+3. Copy the **three-port SSH tunnel** command and run it in a terminal on **this** PC. Leave it open.
+4. Click **Open node app** — the browser opens `http://127.0.0.1:3333`.
 5. Attach on the local node app (plain HTTP to loopback management ports forwarded by SSH).
 6. Continue with [Management signing at attach](#management-signing-at-attach).
 
@@ -71,8 +50,8 @@ ContinuumDAO does **not** support using two nodes at the same time from one PC. 
 
 You may own both a local node and a VPS. Use only one of them from this PC at a time:
 
-1. **Remote VPS:** start the [SSH tunnel](#option-3-node-hosted-app-ssh-tunnel), then attach as in Option 3.
-2. **Local node:** stop the SSH tunnel first (Ctrl+C in that terminal, or close it). Then follow [Option 2](#option-2-node-hosted-app-local-pc) and attach **`127.0.0.1:8080`**.
+1. **Remote VPS:** start the [SSH tunnel](#option-2-node-hosted-app-ssh-tunnel), then attach as in Option 2.
+2. **Local node:** stop the SSH tunnel first (Ctrl+C in that terminal, or close it). Then follow [Option 1](#option-1-node-hosted-app-local-pc) and attach **`127.0.0.1:8080`**.
 
 Detach in the app before you switch. Do not leave a tunnel up while attaching the local node. Do not remap discovery ports or run two attach URLs in the same dashboard to keep both “live”.
 
@@ -93,7 +72,7 @@ Do **not** invent alternate local ports, run two tunnels, or attach two nodes fr
 
 ### Management signing at attach
 
-After you reach the node app (any attach option above), you connect with a **management signer**:
+After you reach the node app, you connect with a **management signer**:
 
 | Signer | When to use |
 | ------ | ----------- |
@@ -104,9 +83,8 @@ After you reach the node app (any attach option above), you connect with a **man
 
 1. Ensure **`NodeMgtKey`** is configured on the node (dedicated management address — see [Overview — Management signing](/ContinuumDAO/MPAWallet/Overview.md#management-signing-and-devices)).
 2. Connect an **Ethereum injected signer** (e.g. MetaMask, Rabby, etc.) in the browser and select the account whose address **matches** **`NodeMgtKey`**.
-3. Enter the node management URL (or use the loopback URL after an SSH tunnel — Option 3) and click **Attach to Node**.
+3. Enter the node management URL (or use the loopback URL after an SSH tunnel — Option 2) and click **Attach to Node**.
 4. The app calls **`GET /getNodeMgtKey`** and confirms your connected account matches; attach succeeds when they match.
-5. For **Browser HTTPS** (Option 1) or **Node hosted app (SSH tunnel)** (Option 3): obtain a **read JWT** first — the Ethereum signer signs an **EIP-191** challenge when you click **Get read token**, then attach as above.
 
 <!-- Screenshot placeholder: replace _media/ethereum-signer-attach-modal.png -->
 <img src="/_media/ethereum-signer-attach-modal.png" alt="Ethereum signer attach — screenshot pending" />
@@ -121,7 +99,7 @@ After you reach the node app (any attach option above), you connect with a **man
 
 <img src="/_media/ed25519-attach-modal.png" alt="Ed25519 attach modal — screenshot pending" />
 
-Ed25519 attach always uses **sign-clipboard on your PC** — including for **Node hosted app (SSH tunnel)** (Option 3) — because attach must prove you hold the private key; the node does not sign attach verification on your behalf.
+Ed25519 attach always uses **sign-clipboard on your PC** — including for **Node hosted app (SSH tunnel)** (Option 2) — because attach must prove you hold the private key; the node does not sign attach verification on your behalf.
 
 **After attach — day-to-day management:**
 

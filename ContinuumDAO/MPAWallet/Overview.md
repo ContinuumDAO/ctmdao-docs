@@ -1,6 +1,6 @@
 ## An Overview of the Multi-party Agent Wallet
 
-[The MPA wallet](https://mpa.continuumdao.org) is an **AI-first** wallet: people and AI agents jointly control a single wallet address using Multi Party Computation (MPC). Every node ships with a built-in **AI agent harness** — the natural way to propose trades, run analysis, and drive DeFi flows — while a **rich frontend** ([mpa.continuumdao.org](https://mpa.continuumdao.org) or the node-hosted app) gives you **full manual control** without an agent: Groups, KeyGens, [multi-sign](/ContinuumDAO/MPAWallet/MPCAcceptRejectLoop.md), DeFi protocol actions, charts, and node management in one interface. There is **no full on-chain private key** on any machine — only threshold shares — until a Group deliberately [ejects](/ContinuumDAO/MPAWallet/EjectConversion.md) a KeyGen.
+The MPA wallet is an **AI-first** wallet: people and AI agents jointly control a single wallet address using Multi Party Computation (MPC). Every node ships with a built-in **AI agent harness** — the natural way to propose trades, run analysis, and drive DeFi flows — while the **node-hosted frontend** (`http://127.0.0.1:3333`, reached locally or over SSH) gives you **full manual control** without an agent: Groups, KeyGens, [multi-sign](/ContinuumDAO/MPAWallet/MPCAcceptRejectLoop.md), DeFi protocol actions, charts, and node management in one interface. [mpa.continuumdao.org](https://mpa.continuumdao.org) is the connection site that helps you reach that node-hosted app. There is **no full on-chain private key** on any machine — only threshold shares — until a Group deliberately [ejects](/ContinuumDAO/MPAWallet/EjectConversion.md) a KeyGen.
 
 ContinuumDAO's MPA wallet is **fully decentralized**: unlike many MPC wallets that store key shares in vendor-controlled **databases**, custody lives **only on nodes you deploy**. There is no custodial recovery service and no ContinuumDAO-held backup of your shares. You choose the Group size and TSS threshold yourself.
 
@@ -40,7 +40,7 @@ Install a node: [Install a node](/ContinuumDAO/MPAWallet/Install.md) (node-map `
 
 ### Using the wallet — AI-first, rich frontend always
 
-The MPA wallet is **AI-first by design**: the built-in [AI agent harness](/ContinuumDAO/MPAWallet/AIHarness/Overview.md) is the recommended path for market analysis, trade ideas, and protocol workflows — with your threshold still bounding every signature. **You do not need the agent to use the wallet.** The **rich frontend** (hosted at [mpa.continuumdao.org](https://mpa.continuumdao.org) or the node-hosted app on your machine) is a **complete wallet UI**: create Groups and KeyGens, review and **Accept** or **Reject** pending transactions on the **Join** tab, complete MPC signing and broadcast on **Execute**, audit rounds on **History**, build sign requests via [Compose](/ContinuumDAO/MPAWallet/ComposeTransactionFlow.md) or [DeFi protocol](/ContinuumDAO/MPAWallet/DeFiProtocolSupport.md) UIs, manage backups, and operate every custody feature without enabling AI. Flow details: [MPC Accept/Reject loop](/ContinuumDAO/MPAWallet/MPCAcceptRejectLoop.md).
+The MPA wallet is **AI-first by design**: the built-in [AI agent harness](/ContinuumDAO/MPAWallet/AIHarness/Overview.md) is the recommended path for market analysis, trade ideas, and protocol workflows — with your threshold still bounding every signature. **You do not need the agent to use the wallet.** The **node-hosted frontend** is a **complete wallet UI**: create Groups and KeyGens, review and **Accept** or **Reject** pending transactions on the **Join** tab, complete MPC signing and broadcast on **Execute**, audit rounds on **History**, build sign requests via [Compose](/ContinuumDAO/MPAWallet/ComposeTransactionFlow.md) or [DeFi protocol](/ContinuumDAO/MPAWallet/DeFiProtocolSupport.md) UIs, manage backups, and operate every custody feature without enabling AI. Flow details: [MPC Accept/Reject loop](/ContinuumDAO/MPAWallet/MPCAcceptRejectLoop.md).
 
 Most users will want both — agent-assisted flows plus the frontend as human circuit breaker and manual override. Configuring the harness is **optional** — see [Configure the AI harness](/ContinuumDAO/MPAWallet/AIHarness/Configure.md).
 
@@ -52,11 +52,10 @@ All communications between the AI agent and people is stored on the nodes, so th
 
 The MPA wallet can be fully configured and controlled via a Restful API and a built-in MCP server on your node. Your browser attaches to **your** node — ContinuumDAO does not proxy day-to-day control of it. Common attach paths:
 
-1. **Node hosted app (local PC)** — node on the same machine; the wallet website at [mpa.continuumdao.org](https://mpa.continuumdao.org) opens `http://127.0.0.1:3333` and you attach over plain HTTP locally.
+1. **Node hosted app (local PC)** — node on the same machine; open `http://127.0.0.1:3333` and attach over plain HTTP locally. [mpa.continuumdao.org](https://mpa.continuumdao.org) can hand you off to that local app.
 2. **Node hosted app (SSH tunnel)** — remote VPS; SSH tunnel from your PC, then attach via the local node app. Encryption on the path is SSH.
-3. **Browser HTTPS with a self-signed cert** — direct TLS from [mpa.continuumdao.org](https://mpa.continuumdao.org). Attach via a Node hosted app option first to fetch `**browser.crt`** (**Fetch Self-Signed Web Cert**), import it, then reconnect with Browser HTTPS and short-lived read JWT access.
 
-MPA wallet is completely decentralized. Each node can run its own node-app container, so you can use a ContinuumDAO-hosted UI such as [mpa.continuumdao.org](https://mpa.continuumdao.org) if you wish, or the node-hosted app on your machine. Either way, management traffic goes to your node (via Node hosted app or Browser HTTPS), not through a ContinuumDAO custody service.
+MPA wallet is completely decentralized. Each node runs its own node-app container. [mpa.continuumdao.org](https://mpa.continuumdao.org) is a connection site for SSH and local-PC handoff. Management traffic goes to your node through the node-hosted app, not through a ContinuumDAO custody service.
 
 ### Fully decentralized custody
 
