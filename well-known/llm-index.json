@@ -528,7 +528,7 @@
   ],
   "llmld:searchIndex": "https://docs.continuumdao.org/search-index.json",
   "llmld:markdownSuffix": ".md",
-  "generatedAt": "2026-12-22T13:24:58.093Z",
+  "generatedAt": "2026-12-23T19:58:08.470Z",
   "pageCount": 69,
   "llmld:sections": [
     {
@@ -899,7 +899,7 @@
           "name": "Attach your node",
           "url": "https://docs.continuumdao.org/ContinuumDAO/MPAWallet/AttachYourNode",
           "markdown": "https://docs.continuumdao.org/ContinuumDAO/MPAWallet/AttachYourNode.md",
-          "excerpt": "Open mpa.continuumdao.org. Your browser talks to your node — ContinuumDAO does not relay day to day control traffic. For management signing (Accept/Reject on multi sign, backups, KeyGen actions), pref"
+          "excerpt": "Open the node hosted app at http://127.0.0.1:3333 . Your browser talks to your node — ContinuumDAO does not relay day to day control traffic. mpa.continuumdao.org is the ContinuumDAO connection site. "
         },
         {
           "name": "Backup and restoration",
