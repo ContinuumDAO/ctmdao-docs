@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-23T19:58:08.470Z",
+  "generatedAt": "2026-12-29T15:56:22.705Z",
   "pages": [
     {
       "path": "ContinuumDAO/C3Caller/C3CallerDemo",
@@ -2319,7 +2319,7 @@
           "id": "4-topology-playbooks-after-oneshot",
           "title": "4. Topology playbooks (after oneshot)",
           "level": 3,
-          "excerpt": "A1 — 2/2 (only if they accept no spare): oneshot on two VPS in different regions , ideally different providers . Sequential tunnels: same peer list and new signer on both , then restart so the peer fetches the certificate. Then stay on the relay . Originate Group both node id s and a secp256k1 KeyGe"
+          "excerpt": "A1 — 2/2 (only if they accept no spare): oneshot on two VPS in different regions , ideally different providers . Sequential tunnels: same peer list and new signer on both , then restart so the peer fetches the certificate and MQTT login. Then stay on the relay . Originate Group both node id s and a "
         },
         {
           "id": "5-hand-off-to-the-user",
@@ -3274,7 +3274,7 @@
           "id": "for-ai-agents",
           "title": "For AI agents",
           "level": 5,
-          "excerpt": "Full mesh playbook: Agent provision and configure. Write the same peer list on each node ( set configured nodes ), then have the operator restart that node. Do not call get mqtt tls public key or set mqtt tls key unless the peer reports Could not fetch the relay certificate. Those tools map to GET /"
+          "excerpt": "Full mesh playbook: Agent provision and configure. Write the same peer list on each node ( set configured nodes ), then have the operator restart that node. Do not call get mqtt tls public key / set mqtt tls key or get mqtt login / set mqtt login unless the peer reports Could not fetch the relay cer"
         },
         {
           "id": "then-create-a-group-and-a-keygen",

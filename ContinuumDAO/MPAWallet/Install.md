@@ -205,7 +205,7 @@ After a fresh install, the peer / relay list is typically a **placeholder** (`0.
 One installed node is not a wallet. If you are only setting up one machine, choose one of these and do not continue to Group or KeyGen, and do not leave the list on `0.0.0.0`:
 
 1. **This node is the relay.** Its public IP is the first row on this node and on every other node. Each other node’s IP is also in this node’s list. One IP alone is not a wallet.
-2. **This node joins someone else’s relay.** Do not make this node the relay. The first row is that relay’s public IP. This node’s public IP must be added to the relay’s list and every other peer’s list. After restart, the certificate is fetched. Copy a PEM only if that fetch fails.
+2. **This node joins someone else’s relay.** Do not make this node the relay. The first row is that relay’s public IP. This node’s public IP must be added to the relay’s list and every other peer’s list. After restart, the certificate and MQTT login are fetched. Copy them only if that fetch fails.
 
 #### Example: two-node 2/2 wallet (relay + peer)
 
@@ -252,12 +252,12 @@ Copy a PEM or MQTT login only if that fetch fails. On the relay, **Node → Inte
 
 Full mesh playbook: [Agent provision and configure](/ContinuumDAO/MPAWallet/AgentProvision.md).
 
-Write the same peer list on each node (`set_configured_nodes`), then have the operator restart that node. Do not call `get_mqtt_tls_public_key` or `set_mqtt_tls_key` unless the peer reports **Could not fetch the relay certificate.** Those tools map to `GET /getMSQTTKey` and `POST /postMSQTTKey`. One SSH tunnel at a time (ports **3333**, **8080**, **18080**, **8446**).
+Write the same peer list on each node (`set_configured_nodes`), then have the operator restart that node. Do not call `get_mqtt_tls_public_key` / `set_mqtt_tls_key` or `get_mqtt_login` / `set_mqtt_login` unless the peer reports **Could not fetch the relay certificate.** Those tools map to `GET /getMSQTTKey`, `POST /postMSQTTKey`, `GET /getMQTTAuth`, and `POST /postMQTTAuth`. One SSH tunnel at a time (ports **3333**, **8080**, **18080**, **8446**).
 
 If the user asks you to install **only one node**, do not continue to Group or KeyGen, and do not leave the list on `0.0.0.0`. Ask which they want, then say it plainly:
 
 1. **This node is the relay.** Its public IP is the first row on this node and on every other node. Each other node’s IP is also in this node’s list. One IP alone is not a wallet.
-2. **This node joins someone else’s relay.** Do not make this node the relay. The first row is that relay’s public IP. This node’s public IP must be added to the relay’s list and every other peer’s list. After restart, the certificate is fetched. Do not copy a PEM unless the fetch fails.
+2. **This node joins someone else’s relay.** Do not make this node the relay. The first row is that relay’s public IP. This node’s public IP must be added to the relay’s list and every other peer’s list. After restart, the certificate and MQTT login are fetched. Do not copy them unless the fetch fails.
 
 When the peer list is in place and the certificate fetch has finished, **Groups → Configured Node Keys** should show healthy peers. Details: [Configured Nodes](/ContinuumDAO/MPCSigner/ConfiguredNodes.md).
 
