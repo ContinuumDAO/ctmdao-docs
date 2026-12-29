@@ -240,7 +240,9 @@ You can export the same list with **Save peers JSON…** and send it to co-opera
 
 After **Write config** and **Restart** on each node, each peer fetches the relay certificate. Node Status shows **Fetching the relay certificate.** while that runs, and **Could not fetch the relay certificate.** if it keeps failing. If the relay row changes, restart; the new certificate is fetched then. Every node must use the same first IP.
 
-Copy a PEM only if that fetch fails. On the relay, **Node → Inter Node Communication → Get inter-node key**. On the peer, **Choose file**, then **Post inter-node key**, then **Restart Node Service**.
+A new relay leaves discovery Open (`restrictRelayMqttCAAccess` false) so configured peer IPs can copy the certificate and MQTT login. On a Relay node, Node Status shows an amber warning while that remains Open. Use **Node → Inter Node Communication → Relay certificate discovery** to Close it after the peers have both files. Close stops every node from downloading them. Only the Relay serves those downloads.
+
+Copy a PEM or MQTT login only if that fetch fails. On the relay, **Node → Inter Node Communication → Get inter-node key** and **Get MQTT login**. On the peer, post those files, then **Restart Node Service**.
 
 <img src="/_media/inter-node-download-crt-relay.png" alt="" />
 

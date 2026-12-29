@@ -166,7 +166,7 @@ This script will:
 
 -Create certificate directories (on client nodes)
 
--Peers fetch the relay certificate after restart (copy it by hand only if that fetch fails)
+-Peers fetch the relay certificate and MQTT login after restart (copy them by hand only if that fetch fails)
 
 -Configure your node for https TLS 1.3 encryption, so that all data to the MPA app https://mpa.continuumdao.org  is encrypted EXCEPT your IP address and Node Key, which will both be public.
 
@@ -259,7 +259,7 @@ This says -
 
 (b) Your browser can communicate directly with your node via encrypted port 8443. Note that the app mpa.continuumdao.org itself cannot communicate with your node, since thais can only be achieved from your browser to your node using a time limited JWT (a bearer token).
 
-(c) The general public can find your node via port 18080, which is a Public Discovery port. This is necessary so that you can initiate attachment of your node to your browser session.
+(c) Peers and Node Map can find your node via port 18080, which is a Public Discovery port. It serves node key, version, reduced health, and the relay MQTT CA. A new node leaves CA discovery Open so configured peer IPs can copy the certificate; a Relay node can Close that later from Inter Node Communication, which stops every download. Attach uses the SSH tunnel to the node app and management port 8080.
 
 (d) You, or an AI Agent can communicate to the node's API over port 8080 from localhost ONLY. There is no access to the API through the en-encrypted port 8080, or any other port, unless you bypass this in your configs.yaml and compose-docker.yml
 
