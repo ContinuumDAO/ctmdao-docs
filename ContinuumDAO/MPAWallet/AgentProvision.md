@@ -216,7 +216,7 @@ Walk the nodes **one tunnel at a time** (relay first):
 
 1. `set_configured_nodes` with the **same** `peers: [relayIpv4, ...otherIpv4]` on each. Default peer port is **8081**.
 2. On each of those nodes (silent): `add_management_signer` then `set_preferred_management_signer` with the new public key. Do not leave bootstrap as preferred.
-3. The operator runs **`docker compose restart`** on that VPS. There is no MCP reboot tool. After restart, each peer fetches the relay certificate and MQTT login. Call `get_mqtt_tls_public_key` / `set_mqtt_tls_key` and `get_mqtt_login` / `set_mqtt_login` only if the peer reports that the fetch failed.
+3. The operator runs **`docker compose restart`** on that VPS. There is no MCP reboot tool. After restart, each peer fetches the relay certificate and MQTT login. Call `get_mqtt_tls_public_key` / `set_mqtt_tls_key` and `get_mqtt_login` / `set_mqtt_login` only if the peer reports that the fetch failed. To replace the Relay MQTT key, call `rotate_relay_mqtt_key` on the Relay.
 4. `get_configured_node_keys` / `get_connectivity_health` before you leave the tunnel.
 
 Do **not** call `create_group_request`, `accept_group_request`, `create_key_gen_request`, or `accept_key_gen_request` until you are back on the **home** node — and never Accept on a second node.

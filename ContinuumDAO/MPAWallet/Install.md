@@ -244,6 +244,10 @@ A new relay leaves discovery Open (`restrictRelayMqttCAAccess` false) so configu
 
 Copy a PEM or MQTT login only if that fetch fails. On the relay, **Node → Inter Node Communication → Get inter-node key** and **Get MQTT login**. On the peer, post those files, then **Restart Node Service**.
 
+The Relay can rotate the MQTT key from **Inter Node Communication**, or with the Relay MCP tool `rotate_relay_mqtt_key`. After that, a client Node Status note in amber asks you to obtain the new key from the relay: copy and post it, or Open relay discovery and restart the client.
+
+If you change the first/relay IP, write the same peer list on every node and restart each node. Restart switches compose between relay and client, opens MQTT 8883 on the new Relay, and peers fetch the new certificate and login when discovery is Open.
+
 <img src="/_media/inter-node-download-crt-relay.png" alt="" />
 
 <img src="/_media/inter-node-post-crt-peer-node.png" alt="" />
