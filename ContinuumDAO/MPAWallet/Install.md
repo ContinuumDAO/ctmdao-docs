@@ -62,7 +62,7 @@ Advanced / manual shell steps (interactive operators): [Running an MPC Node](/Co
 1. Use the node-map **`+`** flow and choose the remote / VPS option the installer presents.
 2. Typical prerequisites: an Ubuntu or Debian VPS (the usual cloud image), SSH access, and the **public IPv4** the installer asks for. The same installer also runs on a systemd Arch derivative (Arch, Omarchy, Manjaro, EndeavourOS, Garuda, CachyOS, ArcoLinux), on Fedora Workstation or Server, or on openSUSE Leap or Tumbleweed when that is already the host. Artix, Obarun, SteamOS, Fedora Silverblue, Kinoite, Bazzite, openSUSE MicroOS, Aeon, and Kalpa are not supported.
 3. Ensure the cloud firewall (or host firewall) allows discovery and peer traffic — see the [one-shot install](https://github.com/ContinuumDAO/mpc-config/blob/main/scripts/install-node-linux.sh) and [mpc-config README](https://github.com/ContinuumDAO/mpc-config/blob/main/README.md) for exact port / `ufw` detail.
-4. When containers are up, [attach your node](#attach-your-node). After attach, **Node → SSH Access** can generate a key, install it, and turn password login off.
+4. When containers are up, [attach your node](#attach-your-node). Optional SSH key login is under [SSH Access](#ssh-access).
 
 ---
 
@@ -171,8 +171,21 @@ Install **Docker Desktop for Linux** yourself if you use the Desktop extension p
 ### After install (all paths)
 
 1. [Attach your node](#attach-your-node) and confirm you can open the Node page.
-2. Back up bootstrap Ed25519 material and, soon after, an encrypted database snapshot — see [Backup and restoration](/ContinuumDAO/MPAWallet/BackupAndRestoration.md) (also [Default Ed25519 signer](/ContinuumDAO/MPAWallet/DefaultEd25519Signer.md) and technical [CONFIGURING_ED25519_KEYS.md](https://github.com/ContinuumDAO/mpc-config/blob/main/docs/CONFIGURING_ED25519_KEYS.md)).
-3. Continue with **Post install steps** below.
+2. Optional: set up SSH key login — see [SSH Access](#ssh-access).
+3. Back up bootstrap Ed25519 material and, soon after, an encrypted database snapshot — see [Backup and restoration](/ContinuumDAO/MPAWallet/BackupAndRestoration.md) (also [Default Ed25519 signer](/ContinuumDAO/MPAWallet/DefaultEd25519Signer.md) and technical [CONFIGURING_ED25519_KEYS.md](https://github.com/ContinuumDAO/mpc-config/blob/main/docs/CONFIGURING_ED25519_KEYS.md)).
+4. Continue with **Post install steps** below.
+
+### SSH Access
+
+After install, SSH still accepts the `mpcnode` password. Attach, then open **Node → SSH Access**.
+
+1. **Generate a new key pair**, **Download private key**, and keep `continuum-node-ssh`. Confirm you saved it, then **Install generated key**. You can also paste an existing public key.
+2. Test from this PC: `ssh -i continuum-node-ssh mpcnode@YOUR_NODE_IP`. Then **Turn off password login**. After that, add `-i continuum-node-ssh` to the tunnel command.
+3. A new key is **added**. Older installed keys still work.
+4. **Allow password login** turns passwords back on. Disabling the IP allowlist does not.
+5. The IP allowlist needs key-only login and at least one IP or CIDR. Two IPs are recommended. If the key is lost after passwords are off, or every listed IP is lost, use the VPS console.
+
+The same downloaded key can be installed on each node.
 
 ### Attach your node
 

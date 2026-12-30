@@ -38,6 +38,8 @@ Use when the node runs on a **remote VPS** (or another machine you reach over SS
 5. Attach on the local node app (plain HTTP to loopback management ports forwarded by SSH).
 6. Continue with [Management signing at attach](#management-signing-at-attach).
 
+After attach, **Node → SSH Access** can install a key and turn password login off. See [SSH Access](/ContinuumDAO/MPAWallet/Install.md#ssh-access). If password login is already off, add `-i continuum-node-ssh` to the tunnel command.
+
 A PC can own a local node **or** an SSH tunnel to a remote node, not both at once. See [One node at a time from your PC](#one-node-at-a-time-from-your-pc).
 
 <img src="/_media/attach-option-node-hosted-ssh.png" alt="Node hosted app (SSH tunnel) — screenshot pending" />
