@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-29T15:56:22.705Z",
+  "generatedAt": "2026-12-30T13:56:12.423Z",
   "pages": [
     {
       "path": "ContinuumDAO/C3Caller/C3CallerDemo",
@@ -3143,6 +3143,7 @@
         "For AI agents — macOS home PC",
         "Linux PC",
         "After install (all paths)",
+        "SSH Access",
         "Attach your node",
         "Post install steps",
         "One node is not enough for a KeyGen address",
@@ -3226,7 +3227,13 @@
           "id": "after-install-all-paths",
           "title": "After install (all paths)",
           "level": 3,
-          "excerpt": "1. Attach your node and confirm you can open the Node page. 2. Back up bootstrap Ed25519 material and, soon after, an encrypted database snapshot — see Backup and restoration (also Default Ed25519 signer and technical CONFIGURING ED25519 KEYS.md). 3. Continue with Post install steps below."
+          "excerpt": "1. Attach your node and confirm you can open the Node page. 2. Optional: set up SSH key login — see SSH Access. 3. Back up bootstrap Ed25519 material and, soon after, an encrypted database snapshot — see Backup and restoration (also Default Ed25519 signer and technical CONFIGURING ED25519 KEYS.md). "
+        },
+        {
+          "id": "ssh-access",
+          "title": "SSH Access",
+          "level": 3,
+          "excerpt": "After install, SSH still accepts the mpcnode password. Attach, then open Node → SSH Access . 1. Generate a new key pair , Download private key , and keep continuum node ssh . Confirm you saved it, then Install generated key . You can also paste an existing public key. 2. Test from this PC: ssh i con"
         },
         {
           "id": "attach-your-node",
