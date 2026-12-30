@@ -161,7 +161,7 @@ Oneshot **creates** OS user `mpcnode` (`adduser --disabled-password`, sudo + doc
 ssh root@YOUR_VPS_PUBLIC_IP 'passwd mpcnode'
 ```
 
-Tell them: pick a password they will remember; they will need it for the SSH tunnel and later attach. Only after this succeeds, give the `mpcnode@` tunnel command.
+Tell them: pick a password they will remember; they will need it for the SSH tunnel and later attach. Password login stays on after install. After they attach, **Node → SSH Access** can generate a key, install it, and turn password login off. Only after the password is set, give the `mpcnode@` tunnel command.
 
 ### 2. Tunnels: mesh setup vs wallet control
 
@@ -243,7 +243,8 @@ When the home node’s mesh view looks healthy (`get_connectivity_health`):
 3. **Register (preferred KeyGen)** — `post_preferred_key_gen` on the node they will use for compose / Agent chat. In the UI this is **AI Agent → Provider** (or the prompt in Agent chat). Without this, the wallet has an address but the agent/UI does not know which KeyGen to spend from.
 4. **Attach** — [https://mpa.continuumdao.org](https://mpa.continuumdao.org) ([Attach your node](/ContinuumDAO/MPAWallet/AttachYourNode.md); tunnel **3333** if needed) so they can see the Group, KeyGen, and Accept queue.
 5. They already set the **`mpcnode`** password in §1b. If they skipped it, give `ssh root@IP 'passwd mpcnode'` now.
-6. Optional later: **AI Agent → Provider** (their LLM key), chains, tokens. Path A does not need the LLM key. If they ask you to fill Provider, load [For AI agents — Provider](/ContinuumDAO/MPAWallet/AIHarness/Configure.md#for-ai-agents-provider).
+6. Optional later: **Node → SSH Access** can generate a key, install it, and turn password login off. Then they can restrict SSH to chosen IPs.
+7. Optional later: **AI Agent → Provider** (their LLM key), chains, tokens. Path A does not need the LLM key. If they ask you to fill Provider, load [For AI agents — Provider](/ContinuumDAO/MPAWallet/AIHarness/Configure.md#for-ai-agents-provider).
 
 Point at [Groups](/ContinuumDAO/MPCSigner/Groups.md) and [KeyGens](/ContinuumDAO/MPCSigner/KeyGens.md) only as backup, not as the primary instruction.
 

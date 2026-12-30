@@ -62,7 +62,7 @@ Advanced / manual shell steps (interactive operators): [Running an MPC Node](/Co
 1. Use the node-map **`+`** flow and choose the remote / VPS option the installer presents.
 2. Typical prerequisites: an Ubuntu or Debian VPS (the usual cloud image), SSH access, and the **public IPv4** the installer asks for. The same installer also runs on a systemd Arch derivative (Arch, Omarchy, Manjaro, EndeavourOS, Garuda, CachyOS, ArcoLinux), on Fedora Workstation or Server, or on openSUSE Leap or Tumbleweed when that is already the host. Artix, Obarun, SteamOS, Fedora Silverblue, Kinoite, Bazzite, openSUSE MicroOS, Aeon, and Kalpa are not supported.
 3. Ensure the cloud firewall (or host firewall) allows discovery and peer traffic — see the [one-shot install](https://github.com/ContinuumDAO/mpc-config/blob/main/scripts/install-node-linux.sh) and [mpc-config README](https://github.com/ContinuumDAO/mpc-config/blob/main/README.md) for exact port / `ufw` detail.
-4. When containers are up, [attach your node](#attach-your-node).
+4. When containers are up, [attach your node](#attach-your-node). After attach, **Node → SSH Access** can generate a key, install it, and turn password login off.
 
 ---
 
